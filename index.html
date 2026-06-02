@@ -628,23 +628,19 @@ finalCell.innerText=(diff+adjust).toFixed(2);
 
 });
 
-// Step 2 - auto adjust rules
-
 setAdjustBySL(
 22,
-getFinalBySL(31)-getFinalBySL(22)
+-(getFinalBySL(31))
 );
 
 setAdjustBySL(
 23,
-(getFinalBySL(28)+getFinalBySL(30))
--getFinalBySL(23)
+-(getFinalBySL(28)+getFinalBySL(30))
 );
 
 setAdjustBySL(
 17,
-(getFinalBySL(27)+getFinalBySL(29))
--getFinalBySL(17)
+-(getFinalBySL(27)+getFinalBySL(29))
 );
 
 // Step 3 - recalculate final after auto adjust
