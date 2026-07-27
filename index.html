@@ -8,311 +8,214 @@
 <style>
 
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+margin:0;
+padding:0;
+box-sizing:border-box;
 }
 
 body{
-    font-family:Segoe UI,Arial,sans-serif;
-    background:#0f172a;
-    color:#fff;
-    min-height:100vh;
-    padding:10px;
+font-family:Segoe UI,Arial,sans-serif;
+background:#0f172a;
+color:#fff;
+min-height:100vh;
+padding:10px;
 }
 
 .box{
-    max-width:700px;
-    margin:auto;
-    background:#1e293b;
-    border-radius:20px;
-    padding:15px;
-    box-shadow:0 5px 20px rgba(0,0,0,.3);
+max-width:700px;
+margin:auto;
+background:#1e293b;
+border-radius:20px;
+padding:15px;
+box-shadow:0 5px 20px rgba(0,0,0,.3);
 }
 
 h2{
-    text-align:center;
-    font-size:22px;
-    margin-bottom:15px;
-    color:#fff;
+text-align:center;
+font-size:22px;
+margin-bottom:15px;
 }
 
 textarea{
-    width:100%;
-    height:160px;
-    background:#0f172a;
-    color:#fff;
-    border:1px solid #334155;
-    border-radius:12px;
-    padding:12px;
-    font-size:14px;
-    resize:none;
+width:100%;
+height:160px;
+background:#0f172a;
+color:#fff;
+border:1px solid #334155;
+border-radius:12px;
+padding:12px;
+font-size:14px;
+resize:none;
 }
 
 textarea:focus{
-    outline:none;
-    border-color:#3b82f6;
+outline:none;
+border-color:#3b82f6;
 }
 
 button{
-    width:100%;
-    margin-top:12px;
-    padding:14px;
-    border:none;
-    border-radius:12px;
-    background:#2563eb;
-    color:white;
-    font-size:15px;
-    font-weight:600;
-    cursor:pointer;
+width:100%;
+margin-top:12px;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#2563eb;
+color:#fff;
+font-size:15px;
+font-weight:600;
+cursor:pointer;
 }
 
 button:hover{
-    opacity:.9;
+opacity:.9;
 }
 
 #result{
-    margin-top:15px;
-    overflow-x:auto;
+margin-top:15px;
+overflow-x:auto;
 }
 
 #result table{
-    min-width:650px;
+min-width:650px;
 }
 
 table{
-    width:100%;
-    border-collapse:collapse;
-    margin-top:15px;
-    background:#111827;
-    border-radius:12px;
-    overflow:hidden;
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+background:#111827;
+border-radius:12px;
+overflow:hidden;
 }
 
 th{
-    background:#2563eb;
-    color:white;
-    padding:10px;
-    font-size:13px;
+background:#2563eb;
+padding:10px;
+font-size:13px;
 }
 
 td{
-    padding:10px;
-    text-align:center;
-    border-bottom:1px solid #1f2937;
-    font-size:13px;
+padding:10px;
+text-align:center;
+border-bottom:1px solid #1f2937;
+font-size:13px;
 }
 
-input[type=number]{
-    width:70px;
-    padding:6px;
-    border:none;
-    border-radius:8px;
-    background:#0f172a;
-    color:white;
-    text-align:center;
+input{
+width:70px;
+padding:6px;
+border:none;
+border-radius:8px;
+background:rgba(255,255,255,.08);
+color:#fff;
+text-align:center;
 }
 
 .adjust{
-    background:#172554;
+background:#172554;
 }
 
 .final{
-    color:#22c55e;
-    font-weight:bold;
+color:#22c55e;
+font-weight:bold;
 }
 
 .summary-card{
-    margin-top:15px;
-    background:#111827;
-    border-radius:12px;
-    overflow:hidden;
+margin-top:15px;
+background:#111827;
+border-radius:12px;
+overflow:hidden;
 }
 
 .summary-title{
-    background:#16a34a;
-    color:white;
-    padding:14px;
-    font-weight:600;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    cursor:pointer;
+background:#16a34a;
+padding:14px;
+font-weight:600;
+display:flex;
+justify-content:space-between;
+align-items:center;
+cursor:pointer;
+transition:.3s;
 }
 
-.summary-table{
-    width:100%;
+.summary-title:hover{
+transform:scale(1.02);
 }
 
-.summary-table td:first-child{
-    text-align:left;
+#summaryContent{
+max-height:0;
+overflow:hidden;
+transition:max-height .4s;
 }
 
-.summary-table td:last-child{
-    text-align:right;
-    font-weight:600;
+#summaryContent.open{
+max-height:1200px;
 }
 
-#summaryArrow{
-    font-size:18px;
+#toast{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+background:#dc2626;
+padding:12px 18px;
+border-radius:10px;
+opacity:0;
+visibility:hidden;
+transition:.3s;
+z-index:9999;
 }
 
-.error{
-    background:#dc2626;
-    color:white;
-    padding:12px;
-    border-radius:10px;
-    margin-top:10px;
+#toast.show{
+opacity:1;
+visibility:visible;
 }
 
 @media(max-width:768px){
 
 body{
-    padding:8px;
+padding:8px;
 }
 
 .box{
-    padding:12px;
-    border-radius:16px;
+padding:12px;
 }
 
-h2{
-    font-size:20px;
+th,td{
+font-size:12px;
+padding:8px;
 }
 
-textarea{
-    height:140px;
-    font-size:13px;
+input{
+width:60px;
 }
 
-button{
-    height:48px;
-    font-size:14px;
-}
-
-th,
-td{
-    font-size:12px;
-    padding:8px;
-}
-
-input[type=number]{
-    width:60px;
-    font-size:12px;
-}
-
-}
-
-.hero{
-    text-align:center;
-    padding:20px;
-    border-radius:18px;
-    margin-bottom:15px;
-    background:linear-gradient(135deg,#2563eb,#06b6d4);
-}
-
-.hero h2{
-    margin:0;
-    color:white;
-}
-
-.hero p{
-    margin-top:5px;
-    opacity:.9;
-    font-size:13px;
-}
-
-#uat1,#uat2,
-#sat1,#sat2{
-    color:#60a5fa;
-    font-weight:bold;
-}
-
-#u1aux,#u2aux{
-    color:#22c55e;
-    font-weight:bold;
-}
-
-#aux1pct,#aux2pct{
-    color:#facc15;
-    font-weight:bold;
-}
-
-input[type=number]{
-    background:rgba(255,255,255,.08);
-    backdrop-filter:blur(10px);
-}
-
-.summary-title{
-    transition:.3s;
-}
-
-.summary-title:hover{
-    transform:scale(1.02);
-}
-
-#summaryContent{
-    max-height:0;
-    overflow:hidden;
-    transition:max-height .4s ease;
-}
-
-#summaryContent.open{
-    max-height:1000px;
-}
-
-.summary-card{
-    transition:.3s;
-}
-
-.summary-title{
-    transition:.3s;
-}
-
-.summary-title:active{
-    transform:scale(.98);
-}
-
-#toast{
-    position:fixed;
-    top:20px;
-    left:50%;
-    transform:translateX(-50%);
-    background:#dc2626;
-    color:white;
-    padding:12px 18px;
-    border-radius:12px;
-    font-size:14px;
-    font-weight:600;
-    opacity:0;
-    visibility:hidden;
-    transition:.3s;
-    z-index:9999;
-    box-shadow:0 5px 20px rgba(0,0,0,.3);
-}
-
-#toast.show{
-    opacity:1;
-    visibility:visible;
 }
 
 </style>
 </head>
+
 <body>
 
 <div class="box">
 
-<div class="hero">
-    <h2>⚡ Energy Control Center</h2>
-    <p>Auxiliary Consumption Monitoring System</p>
+<div class="hero" style="text-align:center;padding:20px;border-radius:18px;margin-bottom:15px;background:linear-gradient(135deg,#2563eb,#06b6d4);">
+
+<h2 style="margin:0;color:white;">
+⚡ Energy Control Center
+</h2>
+
+<p style="margin-top:5px;font-size:13px;">
+Auxiliary Consumption Monitoring System
+</p>
+
 </div>
 
 <form onsubmit="return false;">
 
 <textarea
 id="jsondata"
-placeholder="Paste JSON here...">
-</textarea>
+placeholder="Paste JSON here..."></textarea>
 
 <button
 type="button"
@@ -390,7 +293,7 @@ onclick="toggleSummary()">
 <input
 type="number"
 id="gen1"
-value="2999">
+placeholder="Generation">
 </td>
 </tr>
 
@@ -405,7 +308,7 @@ value="2999">
 <input
 type="number"
 id="gen2"
-value="2999">
+placeholder="Generation">
 </td>
 </tr>
 
@@ -420,7 +323,7 @@ value="2999">
 <input
 type="number"
 id="solar"
-value="17.33">
+placeholder="Solar">
 </td>
 </tr>
 
@@ -430,7 +333,7 @@ value="17.33">
 <input
 type="number"
 id="peak"
-value="3.45">
+placeholder="Peak">
 </td>
 </tr>
 
@@ -440,9 +343,7 @@ value="3.45">
 <button
 type="button"
 onclick="sendWhatsApp()">
-
 📱 Send To WhatsApp
-
 </button>
 
 </td>
@@ -451,37 +352,116 @@ onclick="sendWhatsApp()">
 </table>
 
 </div>
+
+</div>
+
+<div class="summary-card">
+
+<div class="summary-title">
+💧 RO Plant
+</div>
+
+<table class="summary-table">
+
+<tr>
+<th></th>
+<th>Yesterday</th>
+<th>Today</th>
+</tr>
+
+<tr>
+<td>RO Plant</td>
+<td><input id="roPrev" type="number"></td>
+<td><input id="roToday" type="number"></td>
+</tr>
+
+<tr>
+<td>0 Mtr AC</td>
+<td><input id="ac0Prev" type="number"></td>
+<td><input id="ac0Today" type="number"></td>
+</tr>
+
+<tr>
+<td>5 Mtr AC</td>
+<td><input id="ac5Prev" type="number"></td>
+<td><input id="ac5Today" type="number"></td>
+</tr>
+
+<tr>
+<td>10.5 Mtr AC</td>
+<td><input id="ac10Prev" type="number"></td>
+<td><input id="ac10Today" type="number"></td>
+</tr>
+
+<tr>
+<td>HR Consumption</td>
+<td><input id="hrPrev" type="number"></td>
+<td><input id="hrToday" type="number"></td>
+</tr>
+
+<tr>
+    <td>Adjust</td>
+    <td colspan="2">
+        <input id="roManualAdjust"
+               type="number"
+               step="0.01"
+               placeholder="Optional">
+    </td>
+</tr>
+
+<tr>
+<td>RO Plant Consumption</td>
+<td colspan="2" id="roConsum">0.00</td>
+</tr>
+
+<tr>
+<td colspan="3">
+
+<button
+type="button"
+onclick="saveROData()">
+💾 Save Today's Reading
+</button>
+
+</td>
+</tr>
+
+</table>
+
 </div>
 
 </div>
 
 <div id="toast"></div>
 
-</body>
-
 <script>
+
+
 function toggleSummary(){
 
-let box =
-document.getElementById("summaryContent");
-
-let arrow =
-document.getElementById("summaryArrow");
+let box=document.getElementById("summaryContent");
+let arrow=document.getElementById("summaryArrow");
 
 box.classList.toggle("open");
 
-if(box.classList.contains("open")){
-
-arrow.innerHTML="▲";
-
-}else{
-
-arrow.innerHTML="▼";
+arrow.innerHTML=
+box.classList.contains("open")
+?"▲":"▼";
 
 }
 
-}
+function showToast(msg){
 
+let toast=document.getElementById("toast");
+
+toast.innerText=msg;
+toast.classList.add("show");
+
+setTimeout(()=>{
+toast.classList.remove("show");
+},2500);
+
+}
 
 function generateTable(){
 
@@ -516,7 +496,11 @@ html+=`
 <td>${today}</td>
 <td class="diff">${diff}</td>
 <td>
-<input type="number" step="0.01" value="0" class="adjust">
+<input
+type="number"
+step="0.01"
+value="0"
+class="adjust">
 </td>
 <td class="final">${diff}</td>
 </tr>
@@ -530,24 +514,25 @@ document.getElementById("result").innerHTML=html;
 
 recalc();
 
-}catch(err){
-showToast("❌ Invalid JSON Format");
-}
+}catch(e){
+
+showToast("❌ Invalid JSON");
 
 }
 
+}
 
 function getFinalBySL(sl){
 
-let rows=document.querySelectorAll("table tr");
+let rows=document.querySelectorAll("#result table tr");
 
 for(let row of rows){
 
-let tds=row.querySelectorAll("td");
+let td=row.querySelectorAll("td");
 
-if(tds.length<6) continue;
+if(td.length<6) continue;
 
-if(parseInt(tds[0].innerText)==sl){
+if(parseInt(td[0].innerText)==sl){
 
 return parseFloat(
 row.querySelector(".final").innerText
@@ -558,31 +543,22 @@ row.querySelector(".final").innerText
 }
 
 return 0;
-}
-
-function setText(id,val){
-
-let el=document.getElementById(id);
-
-if(el){
-el.innerText=val.toFixed(2);
-}
 
 }
 
 function setAdjustBySL(sl,val){
 
-let rows=document.querySelectorAll("table tr");
+let rows=document.querySelectorAll("#result table tr");
 
 for(let row of rows){
 
-let tds=row.querySelectorAll("td");
+let td=row.querySelectorAll("td");
 
-if(tds.length<6) continue;
+if(td.length<6) continue;
 
-if(parseInt(tds[0].innerText)==sl){
+if(parseInt(td[0].innerText)==sl){
 
-row.querySelector(".adjust").value =
+row.querySelector(".adjust").value=
 val.toFixed(2);
 
 return;
@@ -593,40 +569,164 @@ return;
 
 }
 
-function showToast(msg){
+function setText(id,val){
 
-let toast =
-document.getElementById("toast");
+let el=document.getElementById(id);
 
-toast.innerText = msg;
+if(el){
 
-toast.classList.add("show");
-
-setTimeout(()=>{
-toast.classList.remove("show");
-},2500);
+el.innerText=val.toFixed(2);
 
 }
 
+}
+
+// =======================
+// RO PLANT FUNCTIONS
+// =======================
+
+function getNum(id){
+    return parseFloat(document.getElementById(id).value) || 0;
+}
+
+function loadROData(){
+
+    let savedDate = localStorage.getItem("roDate");
+    let todayDate = new Date().toDateString();
+
+    if(savedDate !== todayDate){
+
+        document.getElementById("roPrev").value =
+        localStorage.getItem("roToday") || "";
+
+        document.getElementById("ac0Prev").value =
+        localStorage.getItem("ac0Today") || "";
+
+        document.getElementById("ac5Prev").value =
+        localStorage.getItem("ac5Today") || "";
+
+        document.getElementById("ac10Prev").value =
+        localStorage.getItem("ac10Today") || "";
+
+        document.getElementById("hrPrev").value =
+        localStorage.getItem("hrToday") || "";
+
+        document.getElementById("roToday").value = "";
+        document.getElementById("ac0Today").value = "";
+        document.getElementById("ac5Today").value = "";
+        document.getElementById("ac10Today").value = "";
+        document.getElementById("hrToday").value = "";
+
+        document.getElementById("roManualAdjust").value = 0;
+
+    }
+
+    calcROConsumption();
+
+}
+
+function saveROData(){
+
+    localStorage.setItem(
+        "roToday",
+        document.getElementById("roToday").value
+    );
+
+    localStorage.setItem(
+        "ac0Today",
+        document.getElementById("ac0Today").value
+    );
+
+    localStorage.setItem(
+        "ac5Today",
+        document.getElementById("ac5Today").value
+    );
+
+    localStorage.setItem(
+        "ac10Today",
+        document.getElementById("ac10Today").value
+    );
+
+    localStorage.setItem(
+        "hrToday",
+        document.getElementById("hrToday").value
+    );
+
+    localStorage.setItem("roDate", new Date().toDateString());
+
+    showToast("✅ Today's Reading Saved");
+
+    loadROData();
+
+}
+
+function calcROConsumption(){
+
+    let ro =
+        getNum("roToday") -
+        getNum("roPrev");
+
+    let ac0 =
+        getNum("ac0Today") -
+        getNum("ac0Prev");
+
+    let ac5 =
+        getNum("ac5Today") -
+        getNum("ac5Prev");
+
+    let ac10 =
+        getNum("ac10Today") -
+        getNum("ac10Prev");
+
+    let hr =
+        getNum("hrToday") -
+        getNum("hrPrev");
+
+    let total = ro + ac0 + ac5 + ac10 + hr;
+
+    let roOnly = ro / 1000;
+
+    document.getElementById("roConsum").innerText =
+             (total / 1000).toFixed(2);
+
+    document.getElementById("roConsum").dataset.roOnly =
+             roOnly.toFixed(2);
+ 
+    let manual =
+         getNum("roManualAdjust");
+
+    let autoAdjust = -(total / 1000);
+
+    let finalAdjust = autoAdjust + manual;
+
+    setAdjustBySL(
+           16,
+           finalAdjust
+    );
+
+}
+
+
 function recalc(){
 
-// Step 1 - normal final calculation
+// Pass-1 (Normal Calculation)
 
-document.querySelectorAll("tr").forEach(row=>{
+document.querySelectorAll("#result table tr").forEach(row=>{
 
-let diffCell=row.querySelector(".diff");
-let adjustBox=row.querySelector(".adjust");
-let finalCell=row.querySelector(".final");
+let diff=row.querySelector(".diff");
+let adjust=row.querySelector(".adjust");
+let final=row.querySelector(".final");
 
-if(!diffCell || !adjustBox || !finalCell)
-return;
+if(!diff || !adjust || !final) return;
 
-let diff=parseFloat(diffCell.innerText)||0;
-let adjust=parseFloat(adjustBox.value)||0;
+let d=parseFloat(diff.innerText)||0;
+let a=parseFloat(adjust.value)||0;
 
-finalCell.innerText=(diff+adjust).toFixed(2);
+final.innerText=(d+a).toFixed(2);
 
 });
+
+// Auto Adjust
 
 setAdjustBySL(
 22,
@@ -643,53 +743,64 @@ setAdjustBySL(
 -(getFinalBySL(27)+getFinalBySL(29))
 );
 
-// Step 3 - recalculate final after auto adjust
+// RO Plant Auto Adjust (SL16)
 
-document.querySelectorAll("tr").forEach(row=>{
+calcROConsumption();
 
-let diffCell=row.querySelector(".diff");
-let adjustBox=row.querySelector(".adjust");
-let finalCell=row.querySelector(".final");
+// Pass-2
 
-if(!diffCell || !adjustBox || !finalCell)
-return;
+document.querySelectorAll("#result table tr").forEach(row=>{
 
-let diff=parseFloat(diffCell.innerText)||0;
-let adjust=parseFloat(adjustBox.value)||0;
+let diff=row.querySelector(".diff");
+let adjust=row.querySelector(".adjust");
+let final=row.querySelector(".final");
 
-finalCell.innerText=(diff+adjust).toFixed(2);
+if(!diff || !adjust || !final) return;
+
+let d=parseFloat(diff.innerText)||0;
+let a=parseFloat(adjust.value)||0;
+
+final.innerText=(d+a).toFixed(2);
 
 });
-let UAT1 =
+
+// Main Calculations
+
+let UAT1=
 getFinalBySL(12)+
 getFinalBySL(13)+
 getFinalBySL(14)+
 getFinalBySL(15);
 
-let UAT2 =
+let UAT2=
 getFinalBySL(18)+
 getFinalBySL(19)+
 getFinalBySL(20)+
 getFinalBySL(21);
 
-let SAT1 =
+let SAT1=
 getFinalBySL(16)+
 getFinalBySL(17);
 
-let SAT2 =
+let SAT2=
 getFinalBySL(22)+
 getFinalBySL(23);
 
-let U1Consum =
-UAT1 -
-(getFinalBySL(24)+getFinalBySL(25));
+let U1Consum=
+UAT1-
+(
+getFinalBySL(24)+
+getFinalBySL(25)
+);
 
-let U2Consum =
-UAT2 -
+let U2Consum=
+UAT2-
 getFinalBySL(26);
 
-let StationConsum =
+let StationConsum=
+
 (
+
 getFinalBySL(16)+
 getFinalBySL(17)+
 getFinalBySL(22)+
@@ -697,20 +808,27 @@ getFinalBySL(23)+
 getFinalBySL(24)+
 getFinalBySL(25)+
 getFinalBySL(26)
+
 )
+
 -
+
 (
+
 getFinalBySL(13)+
 getFinalBySL(15)+
 getFinalBySL(19)+
 getFinalBySL(21)
+
 );
 
-let U1Aux =
-(StationConsum/2)+U1Consum;
+let U1Aux=
+(StationConsum/2)+
+U1Consum;
 
-let U2Aux =
-(StationConsum/2)+U2Consum;
+let U2Aux=
+(StationConsum/2)+
+U2Consum;
 
 setText("uat1",UAT1);
 setText("uat2",UAT2);
@@ -726,120 +844,117 @@ setText("station",StationConsum);
 setText("u1aux",U1Aux);
 setText("u2aux",U2Aux);
 
-let gen1 =
-parseFloat(
-document.getElementById("gen1")?.value
-)||0;
+let gen1=
+parseFloat(document.getElementById("gen1").value)||0;
 
-let gen2 =
-parseFloat(
-document.getElementById("gen2")?.value
-)||0;
+let gen2=
+parseFloat(document.getElementById("gen2").value)||0;
 
-let pct1 =
+let pct1=
 gen1 ? (U1Aux/gen1)*100 : 0;
 
-let pct2 =
+let pct2=
 gen2 ? (U2Aux/gen2)*100 : 0;
 
-let p1=document.getElementById("aux1pct");
-let p2=document.getElementById("aux2pct");
-
-if(p1){
-p1.innerHTML =
-"<span style='color:green;font-weight:bold'>"+
+document.getElementById("aux1pct").innerHTML=
+"<span style='color:#22c55e;font-weight:bold'>"+
 pct1.toFixed(2)+" %</span>";
-}
 
-if(p2){
-p2.innerHTML =
-"<span style='color:green;font-weight:bold'>"+
+document.getElementById("aux2pct").innerHTML=
+"<span style='color:#22c55e;font-weight:bold'>"+
 pct2.toFixed(2)+" %</span>";
-}
-}
+
+} // recalc() end
+
+// =====================
+// INPUT LISTENER
+// =====================
 
 document.addEventListener("input",function(e){
 
 if(
+
 e.target.classList.contains("adjust")
+
 ||
-e.target.id=="gen1"
-||
-e.target.id=="gen2"
+
+[
+"gen1",
+"gen2",
+"solar",
+"peak",
+"roToday",
+"ac0Today",
+"ac5Today",
+"ac10Today",
+"hrToday",
+"roPrev",
+"ac0Prev",
+"ac5Prev",
+"ac10Prev",
+"hrPrev",
+"roManualAdjust"
+
+].includes(e.target.id)
+
 ){
+
 recalc();
+
 }
 
 });
 
+// =====================
+// PAGE LOAD
+// =====================
+
+loadROData();
+
+document.getElementById("roManualAdjust").value = 0;
+
 recalc();
 
+// =====================
+// WHATSAPP REPORT
+// =====================
 
 function sendWhatsApp(){
 
-let today = new Date();
+let today=new Date();
 today.setDate(today.getDate()-1);
 
-let dd = String(today.getDate()).padStart(2,"0");
-let mm = String(today.getMonth()+1).padStart(2,"0");
-let yyyy = today.getFullYear();
+let dd=String(today.getDate()).padStart(2,"0");
+let mm=String(today.getMonth()+1).padStart(2,"0");
+let yyyy=today.getFullYear();
 
-let reportDate = dd+"/"+mm+"/"+yyyy;
+let reportDate=dd+"/"+mm+"/"+yyyy;
 
-let gen1 =
-document.getElementById("gen1").value || 0;
+let gen1=document.getElementById("gen1").value||0;
+let gen2=document.getElementById("gen2").value||0;
 
-let gen2 =
-document.getElementById("gen2").value || 0;
+let solar=document.getElementById("solar").value||0;
+let peak=document.getElementById("peak").value||0;
 
-let solar =
-document.getElementById("solar").value || 0;
-
-let peak =
-document.getElementById("peak").value || 0;
-
-let uat1 =
-document.getElementById("uat1").innerText;
-
-let uat2 =
-document.getElementById("uat2").innerText;
-
-let sat1 =
-document.getElementById("sat1").innerText;
-
-let sat2 =
-document.getElementById("sat2").innerText;
-
-let u1aux =
-document.getElementById("u1aux").innerText;
-
-let u2aux =
-document.getElementById("u2aux").innerText;
-
-let aux1pct =
-document.getElementById("aux1pct").innerText;
-
-let aux2pct =
-document.getElementById("aux2pct").innerText;
-
-let msg =
+let msg=
 `📋 *Energy Meter Report*
-*Report Date:* ${reportDate}
+ *Report Date:* ${reportDate}
 
-🔹 *Unit 1:*
+🔹 *Unit-1*
 • Generation : ${gen1} MWh
-• Aux              : ${u1aux} MWh (${aux1pct})
-• UAT-1         : ${uat1} MWh
-• SAT-1         : ${sat1} MWh
+• Aux              : ${document.getElementById("u1aux").innerText} MWh (${document.getElementById("aux1pct").innerText})
+• UAT-1         : ${document.getElementById("uat1").innerText} MWh
+• SAT-1         : ${document.getElementById("sat1").innerText} MWh
 
-🔸 *Unit 2:*
+🔸 *Unit-2*
 • Generation : ${gen2} MWh
-• Aux              : ${u2aux} MWh (${aux2pct})
-• UAT-2         : ${uat2} MWh
-• SAT-2         : ${sat2} MWh
+• Aux              : ${document.getElementById("u2aux").innerText} MWh (${document.getElementById("aux2pct").innerText})
+• UAT-2         : ${document.getElementById("uat2").innerText} MWh
+• SAT-2         : ${document.getElementById("sat2").innerText} MWh
 
 ☀️ *Total Solar Generation:* ${solar} MWh
-📈 *Day Peak Generation:* ${peak} MW`;
+📈 *Day Peak Generation:* ${peak} MW
+💧 *RO Plant Consumption:* ${document.getElementById("roConsum").dataset.roOnly || "0.00"} MWh`;
 
 window.open(
 "https://wa.me/?text="+encodeURIComponent(msg),
